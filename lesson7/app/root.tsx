@@ -8,17 +8,11 @@ import {
 } from "@remix-run/react";
 
 import appStyles from "./app.css?url";
+import { ThemeProvider, CounterProvider } from "./context";
 
 export const links: LinksFunction = () => [
   { rel: "stylesheet", href: appStyles },
 ];
-
-export function meta() {
-  return [
-    { title: "Remix Theme App" },
-    { name: "description", content: "Simple Remix app with light and dark theme" },
-  ];
-}
 
 export default function App() {
   return (
@@ -28,25 +22,34 @@ export default function App() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
-      </head>
-      <body>
+
+
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
-                var k = 'theme';
-                var s = localStorage.getItem(k);
-                var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                var theme = s === 'dark' || s === 'light' ? s : (dark ? 'dark' : 'light');
-                document.documentElement.setAttribute('data-theme', theme);
+                var stored = localStorage.getItem("theme");
+                var theme =
+                  stored === "light" || stored === "dark"
+                    ? stored
+                    : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+                document.documentElement.setAttribute("data-theme", theme);
               })();
             `,
           }}
         />
-        <Outlet />
-        <ScrollRestoration />
-        <Scripts />
+      </head>
+      <body>
+        <ThemeProvider>
+          <CounterProvider>
+            <Outlet />
+            <ScrollRestoration />
+            <Scripts />
+          </CounterProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
 }
+
+

@@ -1,17 +1,32 @@
-import { ThemeToggle } from '../components/ThemeToggle';
+import { ThemeToggle } from "../components/ThemeToggle";
+import { useCounter } from "../context";
 
 export default function Index() {
+  const { count, increment, decrement, reset } = useCounter();
+
   return (
     <main className="main">
-      <h1>Remix Theme App</h1>
-      <p className="muted">A simple app with light and dark theme.</p>
+      <h1>Lesson 7</h1>
+
       <ThemeToggle />
+
       <div className="card">
-        <p className="muted">
-          The theme is stored in localStorage and respects your system
-          preference on first visit.
-        </p>
+        <h2>Counter</h2>
+        <p>Count: {count}</p>
+
+        <div className="counter-actions">
+          <button type="button" onClick={increment}>
+            Increment
+          </button>
+          <button type="button" onClick={decrement}>
+            Decrement
+          </button>
+          <button type="button" onClick={reset}>
+            Reset
+          </button>
+        </div>
       </div>
     </main>
   );
 }
+
